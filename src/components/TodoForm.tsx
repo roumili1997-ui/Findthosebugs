@@ -8,10 +8,13 @@ export default function TodoForm({ onAdd }: TodoFormProps) {
   const [text, setText] = useState('')
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    onAdd(text)
-    setText('')
-  }
+   event.preventDefault()
+
+  if (!text.trim()) return
+
+  onAdd(text.trim())
+  setText('')
+}
 
   return (
     <form onSubmit={handleSubmit}>
